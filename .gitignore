@@ -5,3 +5,6 @@ node_modules/
 .DS_Store
 dist/
 uploads/
+
+# Local Netlify folder
+.netlify
