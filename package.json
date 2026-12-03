@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-monorepo",
+  "version": "1.0.0",
+  "description": "Ayush Singh – MERN Stack Portfolio (root workspace)",
+  "private": true,
+  "scripts": {
+    "frontend": "npm run dev --prefix frontend",
+    "backend": "npm run dev --prefix backend",
+    "seed": "npm run seed --prefix backend",
+    "install:all": "npm install --prefix frontend && npm install --prefix backend",
+    "build": "npm run build --prefix frontend"
+  }
+}
