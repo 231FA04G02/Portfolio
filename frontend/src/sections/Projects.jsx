@@ -10,44 +10,54 @@ import { projectsAPI } from '../services/api'
 const FALLBACK_PROJECTS = [
   {
     _id: '1',
-    title: 'Smart Irrigation System',
+    title: 'Smart Agriculture IoT System',
     description: 'An IoT-based smart irrigation system with real-time GPS tracking and weather API integration.',
     longDescription: 'Built using Arduino, Raspberry Pi, and a React dashboard. Integrates OpenWeather API for forecast-based decisions and stores sensor data in MongoDB.',
     image: null,
     tags: ['IoT', 'React', 'Node.js', 'MongoDB', 'Python', 'REST API'],
-    github: 'https://github.com/ayushsingh/smart-irrigation',
+    github: 'https://github.com/231FA04G02/smartAgriculture',
     live: null, featured: true, category: 'IoT', gradient: 'from-green-500 to-teal-600', icon: '🌱',
   },
   {
     _id: '2',
-    title: 'Stress Detection via Interviews',
-    description: 'A machine learning project that detects stress levels in online interview candidates using audio features and Random Forest classification.',
-    longDescription: 'Extracts MFCC, chroma, and mel-spectrogram features from audio recordings. Trained on RAVDESS dataset achieving 84% accuracy.',
+    title: 'Cyberbullying Detection System',
+    description: 'A machine learning-powered web application that detects and prevents cyberbullying using NLP and sentiment analysis.',
+    longDescription: 'Full-stack MERN application with ML model integration. Uses TensorFlow.js for real-time text analysis and classification.',
     image: null,
-    tags: ['Python', 'Machine Learning', 'scikit-learn', 'Flask', 'Audio Processing'],
-    github: 'https://github.com/ayushsingh/stress-detection',
+    tags: ['React', 'Node.js', 'Machine Learning', 'NLP', 'MongoDB', 'TensorFlow'],
+    github: 'https://github.com/231FA04G02/cyberbullying',
     live: null, featured: true, category: 'ML', gradient: 'from-purple-500 to-indigo-600', icon: '🧠',
   },
   {
     _id: '3',
     title: 'Where Is My Bus',
-    description: 'A full-stack web application for real-time tracking of bus locations and routes.',
-    longDescription: 'React frontend with Leaflet.js for maps, Node.js/Express backend, and MongoDB for route data.',
+    description: 'A full-stack web application for real-time tracking of bus locations and routes with live GPS updates.',
+    longDescription: 'React frontend with Leaflet.js for interactive maps, Node.js/Express backend, and MongoDB for route data storage. Features real-time bus location tracking and ETA predictions.',
     image: null,
-    tags: ['React', 'Node.js', 'MongoDB', 'Leaflet.js', 'Express', 'JWT'],
-    github: 'https://github.com/ayushsingh/where-is-my-bus',
-    live: 'https://whereismybus.vercel.app',
+    tags: ['React', 'Node.js', 'MongoDB', 'Leaflet.js', 'Express', 'JWT', 'GPS'],
+    github: 'https://github.com/231FA04G02/where-is-my-bus',
+    live: null,
     featured: true, category: 'Web', gradient: 'from-blue-500 to-cyan-600', icon: '🚌',
   },
   {
     _id: '4',
-    title: 'Diagnosis Center',
-    description: 'A healthcare management web application for diagnosis centers.',
-    longDescription: 'MERN stack with role-based access for doctors, lab technicians, and receptionists. PDF report generation and billing module.',
+    title: 'Anti-Rape Safety App',
+    description: 'A women safety application with SOS alerts, real-time location sharing, and emergency contact notifications.',
+    longDescription: 'MERN stack application with geofencing, background location tracking, and instant alert system. Features admin dashboard for monitoring active alerts.',
     image: null,
-    tags: ['React', 'Node.js', 'MongoDB', 'Express', 'Tailwind CSS', 'JWT'],
-    github: 'https://github.com/ayushsingh/diagnosis-center',
-    live: null, featured: false, category: 'Web', gradient: 'from-red-500 to-rose-600', icon: '🏥',
+    tags: ['React', 'Node.js', 'MongoDB', 'Express', 'Geolocation', 'JWT'],
+    github: 'https://github.com/231FA04G02/Anti-Rape',
+    live: null, featured: true, category: 'Web', gradient: 'from-red-500 to-rose-600', icon: '🚨',
+  },
+  {
+    _id: '5',
+    title: 'Portfolio Website',
+    description: 'A modern, responsive personal portfolio website with admin dashboard for content management.',
+    longDescription: 'Full-stack MERN application with dark-themed glassmorphism UI, Framer Motion animations, and secure JWT authentication. Features project/skill management and contact form.',
+    image: null,
+    tags: ['React', 'Node.js', 'MongoDB', 'Tailwind CSS', 'Framer Motion', 'JWT'],
+    github: 'https://github.com/231FA04G02/portfolio',
+    live: null, featured: false, category: 'Web', gradient: 'from-indigo-500 to-purple-600', icon: '💼',
   },
 ]
 
@@ -66,7 +76,7 @@ const enrichProject = (p) => ({
   icon:     CATEGORY_STYLES[p.category]?.icon     || CATEGORY_STYLES.Other.icon,
 })
 
-const FILTERS = ['All', 'Web', 'ML', 'IoT']
+const FILTERS = ['All', 'Web', 'ML', 'IoT', 'Mobile']
 
 /* ─── Skeleton loader ────────────────────────────────── */
 const ProjectSkeleton = () => (
